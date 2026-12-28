@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кинотеатр</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Афиша кинотеатра</h1>
+    <div class="controls">
+      <input id="searchInput" type="text" placeholder="Поиск фильма">
+      <select id="genreSelect">
+        <option value="all">Все жанры</option>
+        <option value="Drama">Драма</option>
+        <option value="Comedy">Комедия</option>
+        <option value="Action">Боевик</option>
+        <option value="Science-Fiction">Фантастика</option>
+      </select>
+      <select id="sortSelect">
+        <option value="rating">По рейтингу</option>
+        <option value="title">По названию</option>
+        <option value="price">По цене билета</option>
+      </select>
+      <button id="reloadBtn" type="button">Обновить</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="movies-section">
+      <p id="statusText" class="status">Загрузка афиши</p>
+      <div id="moviesList" class="grid"></div>
+    </section>
+
+    <aside class="booking-section">
+      <h2>Бронирование билетов</h2>
+      <div id="selectedMovie" class="selected-movie">
+        Выберите фильм из афиши
+      </div>
+
+      <div class="form-row">
+        <label>
+          Сеанс
+          <select id="sessionSelect">
+            <option value="12:00">12:00 (обычный)</option>
+            <option value="15:30">15:30 (обычный)</option>
+            <option value="19:00">19:00 (вечерний +50 ₽)</option>
+            <option value="22:00">22:00 (ночной +50 ₽)</option>
+          </select>
+        </label>
+      </div>
+
+      <p>Выберите места (максимум 5):</p>
+      <div id="seatsGrid" class="seats-grid"></div>
+
+      <p>Выбрано мест: <strong id="seatsCount">0</strong></p>
+      <p>Итого к оплате: <strong id="totalPrice">0</strong> ₽</p>
+
+      <form id="bookingForm" class="booking-form">
+        <label>
+          Ваше имя
+          <input id="nameInput" type="text" required placeholder="Алексей">
+        </label>
+        <label>
+          Email для билета
+          <input id="emailInput" type="email" required placeholder="name@example.com">
+        </label>
+        <button id="submitBtn" type="submit">Забронировать</button>
+        <p id="formMessage" class="status"></p>
+      </form>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
